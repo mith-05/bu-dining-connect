@@ -1,30 +1,49 @@
+/*
+  MenuPage.tsx
+  Responsible: TODO - add the group member who owns this component
+
+  Shows the weekly menu for one dining hall. The hall comes from the URL
+  (for example /menu/warren), and students pick the day and meal from
+  dropdowns. Each dish can be rated with the DishRating component.
+*/
 
 import { useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
-import { menus } from "@/data/menus";
-import DishRating from "@/components/DishRating";
+import { menus } from "../data/menus";
+import DishRating from "../components/DishRating";
 
-// This page displays the weekly dining menus for BU dining halls.
-// Students can select a dining hall, day, and meal to view available dishes.
-
-// Style the main page container
 const Container = styled.main`
     min-height: 100vh;
-    background-color: #f5f5f5;
     padding: 50px 30px;
-    color: #222222;
 `;
 
-// Style the page heading
 const Heading = styled.h1`
-    color: #cc0000;
+    color: darkred;
     text-align: center;
     font-size: 36px;
     margin-bottom: 30px;
 `;
 
-// Arrange the selection controls horizontally
+// Row of buttons for switching between halls
+const HallTabs = styled.div`
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+`;
+
+// $active is true for the hall we are looking at, so it shows up in darkred
+const HallTab = styled(Link)<{ $active: boolean }>`
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid darkred;
+    background-color: ${(props) => props.$active ? "darkred" : "white"};
+    color: ${(props) => props.$active ? "white" : "darkred"};
+`;
+
+// Holds the day and meal dropdowns side by side
 const Filters = styled.div`
     display: flex;
     justify-content: center;
@@ -33,25 +52,23 @@ const Filters = styled.div`
     margin-bottom: 40px;
 `;
 
-// Group each label with its dropdown menu
+// Puts a label on top of its dropdown
 const FilterGroup = styled.div`
     display: flex;
     flex-direction: column;
     gap: 8px;
 `;
 
-// Style the dropdown menus
 const Dropdown = styled.select`
     padding: 12px;
-    border: 1px solid #cccccc;
+    border: 1px solid lightgray;
     border-radius: 8px;
     font-size: 16px;
     background-color: white;
-    color: #222222;
     min-width: 180px;
 `;
 
-// Arrange the dishes in a responsive grid
+// Three dishes per row, one per row on phones
 const MenuGrid = styled.div`
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -59,163 +76,111 @@ const MenuGrid = styled.div`
     max-width: 1000px;
     margin: 0 auto;
 
-    // Display one card per row on smaller screens
     @media (max-width: 768px) {
         grid-template-columns: 1fr;
     }
 `;
 
-// Style each individual dish card
 const DishCard = styled.div`
     background-color: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px lightgray;
 `;
 
-// Style the name of each dish
 const DishName = styled.h2`
-    color: #cc0000;
+    color: darkred;
     font-size: 22px;
     margin-bottom: 10px;
 `;
 
-// Style the message shown when no menu is available
 const Message = styled.p`
     text-align: center;
     font-size: 18px;
 `;
 
-// This component handles the menu selections and displays matching dishes
-function MenuContent() {
+// The halls students can switch between
+const halls = [
+    { id: "marciano", name: "Marciano Commons" },
+    { id: "warren", name: "Warren Towers" },
+    { id: "west", name: "West Campus" },
+    { id: "fenway", name: "Fenway Dining Hall" },
+];
 
-    // Read the query parameters from the current URL
-    const [searchParams, setSearchParams] = useSearchParams();
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-    // Get the dining hall selected on the homepage
-    const hallFromURL = searchParams.get("hall");
+const meals = ["Breakfast", "Lunch", "Dinner"];
 
-    // Store the valid dining hall IDs
-    const validHalls = ["marciano", "warren", "west", "fenway"];
+export default function MenuPage() {
 
-    // Use the dining hall from the URL if valid,
-    // otherwise default to Marciano Commons
-    const initialHall =
-        hallFromURL && validHalls.includes(hallFromURL)
-            ? hallFromURL
-            : "marciano";
+    // Read the hall out of the URL, e.g. "warren" from /menu/warren
+    const { hallId = "marciano" } = useParams();
 
-    // Store the currently selected dining hall
-    const hall = initialHall;
-
-    // Store the currently selected day
+    // The day and meal the student picked from the dropdowns
     const [day, setDay] = useState("Monday");
-
-    // Store the currently selected meal
     const [meal, setMeal] = useState("Lunch");
 
-    // Find the menu matching the student's selections
+    // Look for the menu that matches all three choices
     const selectedMenu = menus.find(
-        (menu) =>
-            menu.hall === hall &&
-            menu.day === day &&
-            menu.meal === meal
+        (menu) => menu.hall === hallId && menu.day === day && menu.meal === meal
     );
 
     return (
         <Container>
             <Heading>Weekly Dining Menus</Heading>
 
-            {/* Allow students to select a dining hall, day, and meal */}
-            <Filters>
-
-                {/* Dining hall selection */}
-                <FilterGroup>
-                    <label htmlFor="hall">Dining Hall</label>
-                    <Dropdown
-                        id="hall"
-                        value={hall}
-                        onChange={(e) => setSearchParams({ hall: e.target.value })}
+            {/* Each tab links to /menu/<hall>, so the URL always matches the hall shown */}
+            <HallTabs aria-label="Dining halls">
+                {halls.map((hall) => (
+                    <HallTab
+                        key={hall.id}
+                        to={`/menu/${hall.id}`}
+                        $active={hall.id === hallId}
+                        aria-current={hall.id === hallId ? "page" : undefined}
                     >
-                        <option value="marciano">Marciano Commons</option>
-                        <option value="warren">Warren Towers</option>
-                        <option value="west">West Campus</option>
-                        <option value="fenway">Fenway Dining Hall</option>
-                    </Dropdown>
-                </FilterGroup>
+                        {hall.name}
+                    </HallTab>
+                ))}
+            </HallTabs>
 
-                {/* Day selection */}
+            <Filters>
                 <FilterGroup>
                     <label htmlFor="day">Day</label>
-                    <Dropdown
-                        id="day"
-                        value={day}
-                        onChange={(e) => setDay(e.target.value)}
-                    >
-                        {[
-                            "Monday",
-                            "Tuesday",
-                            "Wednesday",
-                            "Thursday",
-                            "Friday",
-                            "Saturday",
-                            "Sunday"
-                        ].map((currentDay) => (
-                            <option key={currentDay} value={currentDay}>
-                                {currentDay}
-                            </option>
+                    <Dropdown id="day" value={day} onChange={(e) => setDay(e.target.value)}>
+                        {days.map((d) => (
+                            <option key={d} value={d}>{d}</option>
                         ))}
                     </Dropdown>
                 </FilterGroup>
 
-                {/* Meal selection */}
                 <FilterGroup>
                     <label htmlFor="meal">Meal</label>
-                    <Dropdown
-                        id="meal"
-                        value={meal}
-                        onChange={(e) => setMeal(e.target.value)}
-                    >
-                        <option value="Breakfast">Breakfast</option>
-                        <option value="Lunch">Lunch</option>
-                        <option value="Dinner">Dinner</option>
+                    <Dropdown id="meal" value={meal} onChange={(e) => setMeal(e.target.value)}>
+                        {meals.map((m) => (
+                            <option key={m} value={m}>{m}</option>
+                        ))}
                     </Dropdown>
                 </FilterGroup>
-
             </Filters>
 
-            {/* Display the dishes if a matching menu exists */}
+            {/* Show the dishes if we found a menu, otherwise show a message */}
             {selectedMenu ? (
                 <MenuGrid>
                     {selectedMenu.dishes.map((dish) => (
                         <DishCard key={dish.id}>
-
-                            {/* Display the dish name */}
                             <DishName>{dish.name}</DishName>
-
-                            {/* Display whether the dish is vegetarian */}
-                            <p>
-                                {dish.vegetarian
-                                    ? "Vegetarian"
-                                    : "Non-Vegetarian"}
-                            </p>
-
-                            {/* Allow the student to rate this individual dish */}
-                            <DishRating dishId={dish.id} />
-
+                            <p>{dish.vegetarian ? "Vegetarian" : "Non-Vegetarian"}</p>
+                            <DishRating />
                         </DishCard>
                     ))}
                 </MenuGrid>
             ) : (
-                // Display a message if no matching menu exists
                 <Message>
-                    No menu available for this selection.
+                    {halls.find((hall) => hall.id === hallId)
+                        ? "No menu available for this selection."
+                        : "Dining hall not found. Choose one of the halls above."}
                 </Message>
             )}
         </Container>
     );
-}
-
-export default function MenuPage() {
-    return <MenuContent />;
 }

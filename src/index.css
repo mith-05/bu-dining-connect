@@ -1,0 +1,32 @@
+/*
+  index.css
+  Responsible: TODO - add the group member who owns this file
+
+  This is the only external CSS file in the project, and it is only used for
+  global styling (page reset, font, and link colors). Every component is styled
+  with styled-components instead.
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base font and colors for the whole website */
+body {
+    font-family: "Gill Sans", Verdana, sans-serif;
+    background-color: whitesmoke;
+    color: black;
+}
+
+/* Links take the color of whatever they are inside of and are not underlined*/
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Form controls use the same font as the rest of the page. */
+button, input, select, textarea {
+    font-family: inherit;
+}

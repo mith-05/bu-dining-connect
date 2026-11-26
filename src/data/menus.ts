@@ -1,8 +1,9 @@
-
 /*
-This file stores sample dining hall menu data.
-We will use this data to display meals for different
-dining halls, days, and meal periods.
+  menus.ts
+  Responsible: TODO - add the group member who owns this file
+
+  Sample menu data for each dining hall, day, and meal. MenuPage searches
+  this list to find the dishes for whatever the student picked.
 */
 
 // Define the structure of an individual dish

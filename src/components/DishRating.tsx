@@ -1,75 +1,57 @@
+/*
+  DishRating.tsx
+  Responsible: TODO - add the group member who owns this component
 
+  Five clickable stars that let a student rate a single dish from 1 to 5.
+  Used inside every dish card on the MenuPage.
+*/
 
 import { useState } from "react";
 import styled from "styled-components";
 
-// Author:
-// This component allows students to rate a dish
-// from 1 to 5 stars.
-
-// Define the information received from the parent component
-interface DishRatingProps {
-    dishId: number;
-}
-
-// Arrange the rating stars horizontally
+// Lines the five stars up in a row
 const StarContainer = styled.div`
     display: flex;
     gap: 5px;
     margin-top: 15px;
 `;
 
-// Style each clickable star
+// $selected is passed in as a prop: gold if the star is part of the
+// rating, gray if it is not
 const StarButton = styled.button<{ $selected: boolean }>`
     background: none;
     border: none;
     cursor: pointer;
     font-size: 30px;
-    color: ${(props) =>
-    props.$selected ? "#e7a400" : "#cccccc"};
+    color: ${(props) => props.$selected ? "goldenrod" : "lightgray"};
 
     &:hover {
         transform: scale(1.1);
     }
 `;
 
-// Style the message below the stars
 const RatingText = styled.p`
     font-size: 14px;
     margin-top: 10px;
-    color: #555555;
+    color: dimgray;
 `;
 
-// Display five interactive stars for an individual dish
-export default function DishRating({ dishId }: DishRatingProps) {
+export default function DishRating() {
 
-    // Store the rating selected by the student
-    // Zero means the student has not rated the dish yet
-    const storageKey = `bu-dining-connect:rating:${dishId}`;
-    const [rating, setRating] = useState(() => {
-        try {
-            const saved = Number(localStorage.getItem(storageKey));
-            return Number.isInteger(saved) && saved >= 1 && saved <= 5 ? saved : 0;
-        } catch {
-            return 0;
-        }
-    });
+    // 0 means the student has not rated this dish yet.
+    // This temporary state resets when the card unmounts or the page reloads.
+    const [rating, setRating] = useState(0);
 
-    // Update the rating when a student clicks a star
+    // Called when a star is clicked, and saves how many stars were picked
     function handleRating(stars: number) {
         setRating(stars);
-
-        try {
-            localStorage.setItem(storageKey, String(stars));
-        } catch {
-            // Ratings still work for this visit when browser storage is unavailable.
-        }
     }
 
     return (
         <div>
-            {/* Create five clickable stars using map() */}
             <StarContainer>
+                {/* map() over 1-5 so we don't have to write five buttons by hand.
+                    A star lights up if its number is less than or equal to the rating. */}
                 {[1, 2, 3, 4, 5].map((star) => (
                     <StarButton
                         key={star}
@@ -84,11 +66,8 @@ export default function DishRating({ dishId }: DishRatingProps) {
                 ))}
             </StarContainer>
 
-            {/* Display the student's selected rating */}
             <RatingText>
-                {rating === 0
-                    ? "Rate this dish"
-                    : `Your rating: ${rating}/5`}
+                {rating === 0 ? "Rate this dish" : `Your rating: ${rating}/5`}
             </RatingText>
         </div>
     );

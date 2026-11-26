@@ -1,13 +1,15 @@
+/*
+  DiningHallCard.tsx
+  Responsible: TODO - add the group member who owns this component
 
+  A clickable card for one dining hall. It shows the hall's photo, name, and
+  a short description. Clicking it opens that hall's menu page.
+*/
 
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
 
-// Author: [Your Name]
-// Displays a clickable dining hall card with an image,
-// name, and description.
-
-// Define the props received by each card
+// The information each card needs from its parent (HomePage)
 interface DiningHallProps {
     name: string;
     description: string;
@@ -15,71 +17,53 @@ interface DiningHallProps {
     image: string;
 }
 
-// Style the clickable dining hall card
+// The whole card is a styled Link component, so clicking anywhere on it works
 const Card = styled(Link)`
     display: block;
     background-color: white;
     border-radius: 12px;
-    overflow: hidden;
-    text-decoration: none;
-    color: #222222;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden; // cuts any part of the card that extends beyond the boundaries and ensures that the card borders are rounded
+    box-shadow: 0 4px 12px lightgray;
     transition: transform 0.2s;
 
+    // lifts the card up a little when the mouse is over it to give a hover effect
     &:hover {
         transform: translateY(-5px);
     }
 `;
 
-// Style the image to fill the width of the card
+// Photo fills te top of the card without stretching
 const HallImage = styled.img`
     width: 100%;
     height: 200px;
-    object-fit: cover;
+    object-fit: cover; // fills the card with the image without cropping or stretching it
 `;
 
-// Add spacing around the text below the image
 const CardContent = styled.div`
     padding: 25px;
 `;
 
-// Style the dining hall name
 const CardTitle = styled.h2`
-    color: #cc0000;
+    color: darkred;
     font-size: 24px;
     margin-bottom: 12px;
 `;
 
-// Style the dining hall description
 const CardDescription = styled.p`
     font-size: 16px;
     line-height: 1.5;
 `;
 
-// Display the image and information using props
-export default function DiningHallCard({
-                                           name,
-                                           description,
-                                           hallId,
-                                           image,
-                                       }: DiningHallProps) {
+export default function DiningHallCard({ name, description, hallId, image }: DiningHallProps) {
     return (
-        <Card to={`/menu?hall=${hallId}`}>
+        // hallId goes into the URL, and MenuPage reads it back with useParams(), so this essentially links the card to the appropriate menu page
+        <Card to={`/menu/${hallId}`}>
+            <HallImage src={image} alt={`${name} dining hall`} />
 
-            {/* Display the photograph of the selected dining hall */}
-            <HallImage
-                src={image}
-                alt={`${name} dining hall`}
-                width={400}
-                height={200}
-            />
-
-            {/* Display the dining hall name and description */}
             <CardContent>
                 <CardTitle>{name}</CardTitle>
                 <CardDescription>{description}</CardDescription>
             </CardContent>
-
         </Card>
     );
 }
