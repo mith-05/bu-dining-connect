@@ -1,6 +1,6 @@
 /*
   App.tsx
-  Responsible: TODO - add the group member who owns this component
+  Responsible: Mithun Makam
 
   The root component of BU Dining Connect. It sets up the browser router,
   shows the navigation bar on every page, and decides which page to show
@@ -8,7 +8,7 @@
 */
 
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import Navbar from "./extracomponents/Navbar";
 import HomePage from "./pages/HomePage";
 import MenuPage from "./pages/MenuPage";
 import VotePage from "./pages/VotePage";
@@ -24,14 +24,14 @@ export default function App() {
         <BrowserRouter>
             <AppContainer>
                 {/* The Navbar sits outside of Routes so it shows on every page */}
-                <Navbar />
+                <Navbar/>
 
                 <Routes>
-                    <Route path="/" element={<HomePage />} />
+                    <Route path="/" element={<HomePage/>} />
 
-                    <Route path="/menu" element={<MenuPage />} />
+                    <Route path="/menu" element={<MenuPage/>} />
 
-                    {/* :hallId is a dynamic part of the URL, e.g. /menu/warren */}
+                    {/* :hallId is a dynamic part of the URL and is extracted by useParams from the url */}
                     <Route path="/menu/:hallId" element={<MenuPage />} />
 
                     <Route path="/vote" element={<VotePage />} />

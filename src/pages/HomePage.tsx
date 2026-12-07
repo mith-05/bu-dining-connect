@@ -1,12 +1,11 @@
 /*
   HomePage.tsx
   AUTHOR: Mithun Makam
-  The landing page of BU Dining Connect. It introduces the app and shows a
-  card for each BU dining hall so students can jump straight to its menu.
+  The home page of BU Dining Connect. It introduces the app and shows a card for each BU dining hall so students can jump straight to the respective menus.
 */
 
 import styled from "styled-components";
-import DiningHallCard from "../components/DiningHallCard";
+import DiningHallCard from "../extracomponents/DiningHallCard";
 
 const Container = styled.main`
     min-height: 100vh;
@@ -16,12 +15,12 @@ const Container = styled.main`
 
 const Heading = styled.h1`
     color: darkred;
-    font-size: 48px;
+    font-size: calc(25px + 2vw);
     margin-bottom: 20px;
 `;
 
 const Description = styled.p`
-    font-size: 20px;
+    font-size: calc(14px + 0.4vw);
     margin-bottom: 50px;
 `;
 
@@ -38,7 +37,7 @@ const HallGrid = styled.div`
     margin: 0 auto;
 
     // Two per row on medium screens
-    @media (max-width: 1100px) {
+    @media (max-width: 1000px) {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -48,7 +47,7 @@ const HallGrid = styled.div`
     }
 `;
 
-// The four dining halls. If BU adds a new hall, we only need to add it here.
+// The four dining halls stored in an array. If BU adds a new hall, we only need to add it here for it to update on the home page
 const halls = [
     {
         id: "marciano",

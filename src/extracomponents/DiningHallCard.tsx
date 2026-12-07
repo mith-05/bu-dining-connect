@@ -1,6 +1,6 @@
 /*
   DiningHallCard.tsx
-  Responsible: TODO - add the group member who owns this component
+  AUTHOR: Mithun Makam
 
   A clickable card for one dining hall. It shows the hall's photo, name, and
   a short description. Clicking it opens that hall's menu page.
@@ -9,7 +9,7 @@
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 
-// The information each card needs from its parent (HomePage)
+// The information each card needs from its parent: homepage
 interface DiningHallProps {
     name: string;
     description: string;
@@ -25,18 +25,16 @@ const Card = styled(Link)`
     overflow: hidden; // cuts any part of the card that extends beyond the boundaries and ensures that the card borders are rounded
     box-shadow: 0 4px 12px lightgray;
     transition: transform 0.2s;
-
-    // lifts the card up a little when the mouse is over it to give a hover effect
+    // lifts the card up a little when the mouse is over it to give a hover effect, takes 0.2seconds to do this
     &:hover {
         transform: translateY(-5px);
     }
 `;
 
-// Photo fills te top of the card without stretching
 const HallImage = styled.img`
     width: 100%;
     height: 200px;
-    object-fit: cover; // fills the card with the image without cropping or stretching it
+    object-fit: cover; // fills the card with the image without stretching it
 `;
 
 const CardContent = styled.div`
@@ -45,12 +43,12 @@ const CardContent = styled.div`
 
 const CardTitle = styled.h2`
     color: darkred;
-    font-size: 24px;
+    font-size: calc(18px + 0.4vw);
     margin-bottom: 12px;
 `;
 
 const CardDescription = styled.p`
-    font-size: 16px;
+    font-size: calc(13px + 0.2vw);
     line-height: 1.5;
 `;
 

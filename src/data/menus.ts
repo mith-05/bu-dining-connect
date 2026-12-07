@@ -1,9 +1,8 @@
 /*
   menus.ts
-  Responsible: TODO - add the group member who owns this file
+  Responsible: Mithun Makam
 
-  Sample menu data for each dining hall, day, and meal. MenuPage searches
-  this list to find the dishes for whatever the student picked.
+  Sample menu data for each dining hall, day, and meal. MenuPage searches this list to find the dishes for whatever the student picked.
 */
 
 // Define the structure of an individual dish
@@ -39,8 +38,8 @@ export const menus: Menu[] = [
         meal: "Lunch",
         dishes: [
             { id: 4, name: "Grilled Chicken", vegetarian: false },
-            { id: 5, name: "Pasta Primavera", vegetarian: true },
-            { id: 6, name: "Garden Salad", vegetarian: true }
+            { id: 5, name: "Marinara Pasta", vegetarian: true },
+            { id: 6, name: "Caesar Salad", vegetarian: true }
         ]
     },
     {
@@ -50,7 +49,7 @@ export const menus: Menu[] = [
         dishes: [
             { id: 7, name: "Baked Salmon", vegetarian: false },
             { id: 8, name: "Roasted Vegetables", vegetarian: true },
-            { id: 9, name: "Rice Pilaf", vegetarian: true }
+            { id: 9, name: "Vegetarian Biriyani", vegetarian: true }
         ]
     },
     {
@@ -59,7 +58,7 @@ export const menus: Menu[] = [
         meal: "Lunch",
         dishes: [
             { id: 10, name: "Chicken Parmesan", vegetarian: false },
-            { id: 11, name: "Vegetable Stir Fry", vegetarian: true }
+            { id: 11, name: "Mix vegetable Fried Rice", vegetarian: true }
         ]
     },
     {
@@ -76,7 +75,7 @@ export const menus: Menu[] = [
         day: "Monday",
         meal: "Lunch",
         dishes: [
-            { id: 14, name: "Chicken Alfredo", vegetarian: false },
+            { id: 14, name: "Chicken Alfredo Pasta", vegetarian: false },
             { id: 15, name: "Vegetable Lasagna", vegetarian: true }
         ]
     }

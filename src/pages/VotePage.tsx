@@ -1,16 +1,10 @@
 /*
   VotePage.tsx
-  Responsible: TODO - add the group member who owns these components
-
-  A frontend-only voting demo with three dish choices for each meal.
-  Each MealVote component keeps its own vote in useState. Sample totals are
-  fictional, and votes reset when leaving this page or refreshing it.
-
-  Course patterns: lecture 6 (typed props and styled-components), lecture 7
-  (useState/useEffect), lecture 8 (setInterval/clearInterval), lecture 3 (map).
+  Author: Tanvi Khandelwal
+  A frontend-only voting demo with three dish choices for each meal. Each MealVote component keeps its own vote in useState. Sample totals are fictional and the votes do not store since we do not have a backend
 */
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 
 interface DishOption {
@@ -25,14 +19,14 @@ interface MealChoices {
     dishes: DishOption[];
 }
 
-// Each meal has three candidates. Starting totals are fictional sample data.
+// Each meal has three candidates. Starting totals are fictional sample data written ourselves.
 const mealChoices: MealChoices[] = [
     {
         meal: "Breakfast",
         dishes: [
             { name: "Garden Vegetable Omelet", description: "Eggs with spinach, peppers, and tomatoes, served with toast.", dietaryNote: "Vegetarian · Contains eggs and wheat", sampleVotes: 24 },
             { name: "French Toast", description: "Golden French toast with berries and maple syrup.", dietaryNote: "Vegetarian · Contains eggs, milk, and wheat", sampleVotes: 20 },
-            { name: "Banana Oatmeal Bowl", description: "Warm oats topped with banana, cinnamon, and brown sugar.", dietaryNote: "Plant-based ingredients", sampleVotes: 18 },
+            { name: "Banana bowl", description: "Warm oats topped with banana, cinnamon, and brown sugar.", dietaryNote: "Plant-based ingredients", sampleVotes: 18 },
         ],
     },
     {
@@ -46,7 +40,7 @@ const mealChoices: MealChoices[] = [
     {
         meal: "Dinner",
         dishes: [
-            { name: "Pasta Primavera", description: "Pasta with seasonal vegetables and a light tomato sauce.", dietaryNote: "Vegetarian · Contains wheat", sampleVotes: 31 },
+            { name: "Marinara Pasta", description: "Pasta with seasonal vegetables and a light tomato sauce.", dietaryNote: "Vegetarian · Contains wheat", sampleVotes: 31 },
             { name: "Baked Salmon", description: "Baked salmon with roasted potatoes and green beans.", dietaryNote: "Non-vegetarian · Contains fish", sampleVotes: 27 },
             { name: "Tofu Vegetable Stir Fry", description: "Tofu and mixed vegetables over steamed rice.", dietaryNote: "Vegetarian · Contains soy", sampleVotes: 22 },
         ],
@@ -63,7 +57,7 @@ const Container = styled.main`
 const Heading = styled.h1`
     color: darkred;
     text-align: center;
-    font-size: 36px;
+    font-size: calc(21px + 1vw);
     margin-bottom: 15px;
 `;
 
@@ -72,37 +66,6 @@ const Introduction = styled.p`
     line-height: 1.5;
     margin-bottom: 25px;
 `;
-
-// ===== TICKER STYLING START =====
-// A dark notice bar gives the rotating text a stock-ticker appearance.
-// It wraps on small screens so the closing information is never cut off.
-const Ticker = styled.div`
-    background-color: black;
-    color: white;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-`;
-
-const TickerLabel = styled.p`
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 8px;
-`;
-
-const TickerMessage = styled.p`
-    font-size: 18px;
-    line-height: 1.5;
-`;
-
-// Every message repeats the deadline, so it remains visible throughout the rotation.
-const tickerMessages = [
-    "VOTING CLOSES at 11:59 PM the night before each meal is served.",
-    "Breakfast, lunch & dinner: voting closes at 11:59 PM the night before serving.",
-    "Choose one dish per meal. Voting closes at 11:59 PM the night before serving.",
-];
-// ===== TICKER STYLING AND MESSAGES END =====
 
 const MealGrid = styled.div`
     display: grid;
@@ -127,12 +90,12 @@ const MealCard = styled.article`
 
 const MealHeading = styled.h2`
     color: darkred;
-    font-size: 24px;
+    font-size: calc(18px + 0.4vw);
     margin-bottom: 15px;
 `;
 
 const DishHeading = styled.h3`
-    font-size: 22px;
+    font-size: calc(16px + 0.4vw);
     margin-bottom: 15px;
 `;
 
@@ -143,7 +106,7 @@ const Detail = styled.p`
 
 const VoteTotal = styled.p`
     color: darkred;
-    font-size: 28px;
+    font-size: calc(22px + 0.4vw);
     font-weight: bold;
     margin-bottom: 8px;
 `;
@@ -155,17 +118,11 @@ const VoteButton = styled.button`
     border: none;
     border-radius: 8px;
     padding: 12px;
-    font-size: 16px;
+    font-size: calc(13px + 0.2vw);
     cursor: pointer;
 `;
 
-/*
-  MealVote
-  Responsible: TODO - add the group member who owns this component
-
-  One state value belongs to the whole meal, rather than to individual dishes.
-  Choosing another dish moves this visit's vote instead of adding a second vote.
-*/
+//Author: Tanvi Khandelwal
 function MealVote({ meal, dishes }: MealChoices) {
     const [selectedDish, setSelectedDish] = useState("");
 
@@ -174,8 +131,8 @@ function MealVote({ meal, dishes }: MealChoices) {
             <MealHeading>{meal}</MealHeading>
             <Detail>
                 {selectedDish === ""
-                    ? `Choose one dish for ${meal.toLowerCase()}.`
-                    : `Your ${meal.toLowerCase()} vote: ${selectedDish}. You can change your choice below.`}
+                    ? `Choose one dish for ${meal}.`
+                    : `Your ${meal} vote: ${selectedDish}. You can change your choice below.`}
             </Detail>
             <MealGrid>
                 {dishes.map((dish) => (
@@ -200,37 +157,10 @@ function MealVote({ meal, dishes }: MealChoices) {
 }
 
 export default function VotePage() {
-    // ===== TICKER LOGIC START =====
-    // Save the index of the visible message in state (lecture 7).
-    const [tickerIndex, setTickerIndex] = useState(0);
-
-    useEffect(() => {
-        // Lecture 8: setInterval repeats a task after a delay in milliseconds.
-        // Move to the next message every four seconds, returning to zero at the end.
-        const intervalId = setInterval(() => {
-            if (tickerIndex === tickerMessages.length - 1) {
-                setTickerIndex(0);
-            } else {
-                setTickerIndex(tickerIndex + 1);
-            }
-        }, 4000);
-
-        // Clear the old timer before restarting it or leaving the page.
-        return () => clearInterval(intervalId);
-    }, [tickerIndex]);
-    // ===== TICKER LOGIC END =====
-
     return (
         <Container>
             <Heading>Vote for the Next Menu</Heading>
             <Introduction>Three meals. Three choices each. Pick one dish per meal that you would like to see served.</Introduction>
-
-            {/* ===== TICKER DISPLAY START ===== */}
-            <Ticker>
-                <TickerLabel>VOTING NOTICE · THE NIGHT BEFORE</TickerLabel>
-                <TickerMessage>{tickerMessages[tickerIndex]}</TickerMessage>
-            </Ticker>
-            {/* ===== TICKER DISPLAY END ===== */}
 
             {/* Each meal owns its selection; changing breakfast does not affect lunch or dinner. */}
             {mealChoices.map((meal) => (

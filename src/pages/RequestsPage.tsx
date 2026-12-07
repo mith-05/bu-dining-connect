@@ -1,6 +1,7 @@
 /*
-  RequestsPage.tsx
-AUTHOR: Mithun Makam
+RequestsPage.tsx
+Written by: Arhaan Gulati
+Page to take requests for special events by clubs at BU, we are using a form based approach to take requests
 */
 
 import { useState } from "react";

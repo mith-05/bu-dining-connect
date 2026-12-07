@@ -1,17 +1,15 @@
 /*
   MenuPage.tsx
-  Responsible: TODO - add the group member who owns this component
+  Author: Mithun Makam
 
-  Shows the weekly menu for one dining hall. The hall comes from the URL
-  (for example /menu/warren), and students pick the day and meal from
-  dropdowns. Each dish can be rated with the DishRating component.
+  This page shows the weekly menu for one dining hall. The hall comes from the URL
+  (for example /menu/warren) using the useParams() function, and students pick the day and meal from dropdowns to view the available dishes for specific meals
 */
 
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
 import { menus } from "../data/menus";
-import DishRating from "../components/DishRating";
 
 const Container = styled.main`
     min-height: 100vh;
@@ -21,7 +19,7 @@ const Container = styled.main`
 const Heading = styled.h1`
     color: darkred;
     text-align: center;
-    font-size: 36px;
+    font-size: calc(21px + 1vw);
     margin-bottom: 30px;
 `;
 
@@ -34,7 +32,7 @@ const HallTabs = styled.div`
     margin-bottom: 30px;
 `;
 
-// $active is true for the hall we are looking at, so it shows up in darkred
+// $active is true for the hall we are looking at, so it shows up in darkred and text is white
 const HallTab = styled(Link)<{ $active: boolean }>`
     padding: 10px 18px;
     border-radius: 20px;
@@ -63,7 +61,7 @@ const Dropdown = styled.select`
     padding: 12px;
     border: 1px solid lightgray;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: calc(13px + 0.2vw);
     background-color: white;
     min-width: 180px;
 `;
@@ -71,13 +69,13 @@ const Dropdown = styled.select`
 // Three dishes per row, one per row on phones
 const MenuGrid = styled.div`
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); // makes 3 columns with equal spacing
     gap: 20px;
     max-width: 1000px;
     margin: 0 auto;
 
-    @media (max-width: 768px) {
-        grid-template-columns: 1fr;
+    @media (max-width: 1000px) {
+        grid-template-columns: 1fr; // when screen shrinks only one column
     }
 `;
 
@@ -90,13 +88,13 @@ const DishCard = styled.div`
 
 const DishName = styled.h2`
     color: darkred;
-    font-size: 22px;
+    font-size: calc(16px + 0.4vw);
     margin-bottom: 10px;
 `;
 
 const Message = styled.p`
     text-align: center;
-    font-size: 18px;
+    font-size: calc(12px + 0.4vw);
 `;
 
 // The halls students can switch between
@@ -113,10 +111,10 @@ const meals = ["Breakfast", "Lunch", "Dinner"];
 
 export default function MenuPage() {
 
-    // Read the hall out of the URL, e.g. "warren" from /menu/warren
+    // Read the hall out of the URL, e.g. "warren" from /menu/warren by default it is marciano
     const { hallId = "marciano" } = useParams();
 
-    // The day and meal the student picked from the dropdowns
+    // The day and meal the student picked from the dropdowns, by default its monday lunch
     const [day, setDay] = useState("Monday");
     const [meal, setMeal] = useState("Lunch");
 
@@ -130,13 +128,13 @@ export default function MenuPage() {
             <Heading>Weekly Dining Menus</Heading>
 
             {/* Each tab links to /menu/<hall>, so the URL always matches the hall shown */}
-            <HallTabs aria-label="Dining halls">
+            {/*Maps through each of the halls and displays them each as a tab and stores which one is being currently displayed with the $active boolean prop*/}
+            <HallTabs>
                 {halls.map((hall) => (
                     <HallTab
                         key={hall.id}
                         to={`/menu/${hall.id}`}
                         $active={hall.id === hallId}
-                        aria-current={hall.id === hallId ? "page" : undefined}
                     >
                         {hall.name}
                     </HallTab>
@@ -146,31 +144,32 @@ export default function MenuPage() {
             <Filters>
                 <FilterGroup>
                     <label htmlFor="day">Day</label>
+                    {/*maps through all the days in the days array and displays them as options*/}
                     <Dropdown id="day" value={day} onChange={(e) => setDay(e.target.value)}>
-                        {days.map((d) => (
-                            <option key={d} value={d}>{d}</option>
+                        {days.map((day) => (
+                            <option key={day} value={day}>{day}</option>
                         ))}
                     </Dropdown>
                 </FilterGroup>
 
                 <FilterGroup>
                     <label htmlFor="meal">Meal</label>
+                    {/*maps through all the meals in the meals array and displays them as options*/}
                     <Dropdown id="meal" value={meal} onChange={(e) => setMeal(e.target.value)}>
-                        {meals.map((m) => (
-                            <option key={m} value={m}>{m}</option>
+                        {meals.map((meal) => (
+                            <option key={meal} value={meal}>{meal}</option>
                         ))}
                     </Dropdown>
                 </FilterGroup>
             </Filters>
 
-            {/* Show the dishes if we found a menu, otherwise show a message */}
+            {/* Maps through the dishes in the selected menu if we found a menu, otherwise it shows a message */}
             {selectedMenu ? (
                 <MenuGrid>
                     {selectedMenu.dishes.map((dish) => (
                         <DishCard key={dish.id}>
                             <DishName>{dish.name}</DishName>
                             <p>{dish.vegetarian ? "Vegetarian" : "Non-Vegetarian"}</p>
-                            <DishRating />
                         </DishCard>
                     ))}
                 </MenuGrid>

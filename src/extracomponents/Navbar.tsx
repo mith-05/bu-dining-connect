@@ -1,8 +1,6 @@
 /*
   Navbar.tsx
-  Responsible: TODO - add the group member who owns this component
-  The navigation bar shown at the top of every page. It lets students move
-  between the pages of the website without reloading the browser.
+  Written by:Arhaan Gulati
 */
 
 import { Link } from "react-router-dom";
@@ -12,13 +10,9 @@ import styled from "styled-components";
 const Nav = styled.nav`
     background-color: darkred;
     padding: 20px calc(1px + 0.2vw);
-    /* Put the logo and the group of links next to each other. */
     display: flex;
-    /* puts the links on the complete end of the page leaving space between the logo and the links */
     justify-content: space-between;
-    /* Line up the logo and links vertically. */
     align-items: center;
-    /* Leave a little room between the logo and the links, even on a small screen. */
     gap: calc(1px + 0.5vw);
 
     /* This class belongs to the website name, which also links back home. */
@@ -36,6 +30,7 @@ const Nav = styled.nav`
     }
 
     /* Every page link gets this class. */
+   
     .nav-link {
         color: white;
         font-size: calc(10px + 0.5vw);
@@ -47,9 +42,8 @@ const Nav = styled.nav`
         border-left: 2px solid white;
     }
 
-    /* Only change the font sizes once the screen is 750px wide or narrower. */
+    /* responsive design when smaller than 750 px */
     @media (max-width: 750px) {
-        /* vw follows the screen width. These formulas match the sizes above at 750px. */
         .nav-logo {
             font-size: calc(3px + 2vw);
         }
